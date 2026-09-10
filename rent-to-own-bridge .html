@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>See If You Qualify for Rent-to-Own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Updated Vercel Analytics Script -->
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+  :root{
+    --navy: #16283D;
+    --navy-deep: #0F1D2E;
+    --brass: #C89B3C;
+    --brass-soft: #E4C878;
+    --paper: #FBFAF7;
+    --ink: #232323;
+    --slate: #5C6B7A;
+    --line: #E4E0D6;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    font-family: 'Work Sans', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    margin: 0;
+    color: var(--navy-deep);
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #F3EFE4;
+    padding: 4.5rem 1.5rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner{
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-key{
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 1.75rem;
+    opacity: 0.9;
+  }
+  .hero h1{
+    font-size: clamp(2rem, 5vw, 2.85rem);
+    color: #FBFAF7;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .hero p.sub{
+    margin: 1.25rem auto 0;
+    max-width: 460px;
+    font-size: 1.08rem;
+    color: #C7D0DA;
+  }
+  .cta-btn{
+    display: inline-block;
+    margin-top: 2.25rem;
+    background: var(--brass);
+    color: var(--navy-deep);
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    padding: 1rem 2.25rem;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .cta-btn:hover{
+    background: var(--brass-soft);
+    transform: translateY(-1px);
+  }
+  .hero-fine{
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: #8FA0B0;
+  }
+
+  .horizon{
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: var(--paper);
+    clip-path: polygon(0 100%, 100% 100%, 100% 40%, 0 70%);
+  }
+
+  /* ---------- TRUST ROW ---------- */
+  .trust{
+    max-width: 780px;
+    margin: -1.5rem auto 0;
+    padding: 0 1.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+  .trust-item{ padding: 0 0.5rem; }
+  .trust-item svg{ width: 28px; height: 28px; color: var(--brass); margin-bottom: 0.6rem; }
+  .trust-item p{
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 3rem;
+  }
+  .steps h2{
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .step-row{
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .step-row:last-child{ border-bottom: 1px solid var(--line); }
+  .step-num{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: var(--brass);
+    min-width: 2rem;
+  }
+  .step-text h3{
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+  .step-text p{
+    margin: 0;
+    color: var(--slate);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- SECOND CTA ---------- */
+  .mid-cta{
+    text-align: center;
+    padding: 1rem 1.5rem 4rem;
+  }
+  .mid-cta .cta-btn{
+    background: var(--navy);
+    color: #F3EFE4;
+  }
+  .mid-cta .cta-btn:hover{
+    background: var(--navy-deep);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  footer p{
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 0.78rem;
+    color: #9AA5AE;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 560px){
+    .trust{ grid-template-columns: 1fr; gap: 1.25rem; }
+    .hero{ padding: 3.5rem 1.25rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <svg class="hero-key" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="24" r="9" stroke="#C89B3C" stroke-width="2"/>
+        <path d="M23 24H42M42 24V31M35 24V29" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>Stop renting. Start owning.</h1>
+      <p class="sub">Rent-to-own homes may be available in your area, with options for renters who don't fit the traditional mortgage mold.</p>
+      <!-- Fixed: Both buttons now point directly to the offer -->
+      <a href="https://afflat3e1.com/trk/lnk/97C0B1F1-07D8-4A07-84AC-83A55AA1629E/?o=23544&c=918277&a=766438&k=851B7FC09A198571ED91FF8500674375&l=24605" class="cta-btn">Check My Eligibility</a>
+      <p class="hero-fine">Free to check · No obligation · Takes under a minute</p>
+    </div>
+    <div class="horizon"></div>
+  </section>
+
+  <div class="trust">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+      <p>Options beyond traditional credit checks</p>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.2 6.6H21l-5.4 4 2 6.6L12 15.8 6.4 19.2l2-6.6L3 8.6h6.8z"/></svg>
+      <p>Thousands of renters have checked</p>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>No cost, no commitment</p>
+    </div>
+  </div>
+
+  <section class="steps">
+    <h2>How it works</h2>
+
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h3>Tell us where you're looking</h3>
+        <p>Answer a couple of quick questions about the area and home size you want.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h3>See what's available</h3>
+        <p>Get matched with rent-to-own listings and programs that fit your situation.</p>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h3>Explore a path toward owning, not just renting</h3>
+        <p>Some rent-to-own programs let a portion of your monthly payment count toward a future purchase — terms vary by program.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mid-cta" id="form">
+    <!-- Fixed: Hardcoded the URL directly into the href attribute -->
+    <a href="https://afflat3e1.com/trk/lnk/97C0B1F1-07D8-4A07-84AC-83A55AA1629E/?o=23544&c=918277&a=766438&k=851B7FC09A198571ED91FF8500674375&l=24605" class="cta-btn">Check My Eligibility</a>
+    <p class="hero-fine" style="margin-top:0.9rem;">You'll be taken to a short form to confirm your area and preferences.</p>
+  </div>
+
+  <footer>
+    <p>This page connects renters with third-party rent-to-own programs and listings. Availability and terms vary by location and provider. We do not guarantee approval, financing, or ownership outcomes. Always review a program's terms before signing any agreement.</p>
+  </footer>
+
+</body>
+</html>
