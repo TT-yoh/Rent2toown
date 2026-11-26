@@ -302,5 +302,13 @@
     <p>This page connects renters with third-party rent-to-own programs and listings. Availability and terms vary by location and provider. We do not guarantee approval, financing, or ownership outcomes. Always review a program's terms before signing any agreement.</p>
   </footer>
 
+<script>
+  /* Count clicks on the offer buttons (Vercel Web Analytics custom event) */
+  document.querySelectorAll('a.cta-btn').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { window.va('event', { name: 'cta_click', data: { offer: 'rent-to-own', button: a.id || 'cta' } }); } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>
