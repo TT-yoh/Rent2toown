@@ -311,6 +311,7 @@
   /* Count clicks on the offer buttons (Vercel Web Analytics custom event) */
   document.querySelectorAll('a.cta-btn').forEach(function (a) {
     a.addEventListener('click', function () {
+      try { navigator.sendBeacon('/api/click?o=rent-to-own&b=' + encodeURIComponent(a.id || 'cta')); } catch (e) {}
       try { window.va('event', { name: 'cta_click', data: { offer: 'rent-to-own', button: a.id || 'cta' } }); } catch (e) {}
     });
   });
