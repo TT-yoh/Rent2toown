@@ -234,6 +234,25 @@
     .trust{ grid-template-columns: 1fr; gap: 1.25rem; }
     .hero{ padding: 3.5rem 1.25rem 5rem; }
   }
+
+  /* ---------- INFO + FAQ + STICKY CTA ---------- */
+  .info{ max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 0.5rem; }
+  .info h2{ font-size: 1.6rem; margin-bottom: 0.9rem; }
+  .info ul{ margin: 0 0 1rem; padding-left: 1.2rem; color: var(--ink); }
+  .info li{ margin-bottom: 0.45rem; }
+  .info details{ border-top: 1px solid var(--line); padding: 0.8rem 0; }
+  .info details:last-of-type{ border-bottom: 1px solid var(--line); }
+  .info summary{ cursor: pointer; font-weight: 600; color: var(--navy-deep); }
+  .info details p{ margin: 0.6rem 0 0; color: var(--slate); }
+  .sticky-cta{
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--navy-deep); padding: 0.7rem 1rem; text-align: center;
+    transform: translateY(110%); transition: transform .25s ease;
+    box-shadow: 0 -4px 16px rgba(0,0,0,.18);
+  }
+  .sticky-cta.show{ transform: translateY(0); }
+  .sticky-cta .cta-btn{ width: 100%; max-width: 420px; margin: 0 auto; }
+  body{ padding-bottom: 4.5rem; }
 </style>
 </head>
 <body>
@@ -247,7 +266,7 @@
         </svg>
         <h1>Stop renting. Start owning.</h1>
         <p class="sub">Rent-to-own homes may be available in your area, with options for renters who don't fit the traditional mortgage mold.</p>
-        <a id="cta-hero" href="https://www.ch8gs4fh.com/9KZGFJT/CQZQ69W/" class="cta-btn" rel="noopener noreferrer sponsored">Check My Eligibility</a>
+        <a id="cta-hero" href="https://www.ch8gs4fh.com/9KZGFJT/CQZQ69W/" class="cta-btn" rel="noopener noreferrer sponsored">See Rent-to-Own Homes in My Area</a>
         <p class="hero-fine">Free to check · No obligation · Takes under a minute</p>
       </div>
       <div class="horizon" aria-hidden="true"></div>
@@ -267,6 +286,29 @@
         <p>No cost, no commitment</p>
       </div>
     </div>
+
+
+    <section class="info">
+      <h2>Is rent-to-own right for you?</h2>
+      <p>Rent-to-own lets you rent a home now with an option to buy it later. It can suit renters who are not ready for a traditional mortgage yet, but terms differ a lot, so read everything before you sign.</p>
+      <ul>
+        <li>Ask how much of each payment counts toward the purchase.</li>
+        <li>Ask whether the purchase price is locked in from day one.</li>
+        <li>Ask what happens to your payments if you decide not to buy.</li>
+      </ul>
+      <details>
+        <summary>Does checking cost anything?</summary>
+        <p>No. Checking is free and there is no obligation to continue.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>The short form usually takes about a minute.</p>
+      </details>
+      <details>
+        <summary>Is approval guaranteed?</summary>
+        <p>No. Availability and terms depend on your area and the provider, and approval is not guaranteed.</p>
+      </details>
+    </section>
 
     <section class="steps">
       <h2>How it works</h2>
@@ -297,7 +339,7 @@
     </section>
 
     <div class="mid-cta" id="form">
-      <a id="cta-mid" href="https://www.ch8gs4fh.com/9KZGFJT/CQZQ69W/" class="cta-btn" rel="noopener noreferrer sponsored">Check My Eligibility</a>
+      <a id="cta-mid" href="https://www.ch8gs4fh.com/9KZGFJT/CQZQ69W/" class="cta-btn" rel="noopener noreferrer sponsored">See Rent-to-Own Homes in My Area</a>
       <p class="hero-fine" style="margin-top:0.9rem;">You'll be taken to a short form to confirm your area and preferences.</p>
     </div>
   </main>
@@ -306,6 +348,20 @@
     <p>This page connects renters with third-party rent-to-own programs and listings. Availability and terms vary by location and provider. We do not guarantee approval, financing, or ownership outcomes. Always review a program's terms before signing any agreement.</p>
     <p id="community-link" style="margin-top:1rem">Questions and tips for renters thinking about rent-to-own. Join our free Facebook community: <a href="https://www.facebook.com/groups/261634153133475" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Rent to Own Homes in USA</a>.</p>
   </footer>
+
+  <div class="sticky-cta" id="stickyCta">
+    <a id="cta-sticky" href="https://www.ch8gs4fh.com/9KZGFJT/CQZQ69W/" class="cta-btn" rel="noopener noreferrer sponsored">See Rent-to-Own Homes in My Area</a>
+  </div>
+  <script>
+    (function () {
+      var bar = document.getElementById('stickyCta'), hero = document.querySelector('.hero');
+      function check() {
+        var past = hero && hero.getBoundingClientRect().bottom < 0;
+        bar.classList.toggle('show', !!past);
+      }
+      window.addEventListener('scroll', check, { passive: true }); check();
+    })();
+  </script>
 
 <script>
   /* Count clicks on the offer buttons (Vercel Web Analytics custom event) */
